@@ -1,13 +1,17 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import useReady from "./useReady";
 
 // True once the element has scrolled into view (stays true).
-export default function useInView({ immediate = false, margin = "0px 0px -10% 0px" } = {}) {
+// `immediate` elements show on mount — after the preloader has gone, unless waitForReady is false.
+export default function useInView({ immediate = false, margin = "0px 0px -10% 0px", waitForReady = true } = {}) {
   const ref = useRef(null);
   const [inView, setInView] = useState(false);
+  const ready = useReady(waitForReady);
 
   useEffect(() => {
+    if (!ready) return;
     if (immediate) {
       const id = requestAnimationFrame(() => setInView(true));
       return () => cancelAnimationFrame(id);
@@ -25,7 +29,7 @@ export default function useInView({ immediate = false, margin = "0px 0px -10% 0p
     );
     io.observe(el);
     return () => io.disconnect();
-  }, [immediate, margin]);
+  }, [immediate, margin, ready]);
 
   return [ref, inView];
 }

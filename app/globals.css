@@ -153,3 +153,25 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .knife-in, .hero-settle, .knife-stroke { animation: none; }
 }
+
+/* Preloader */
+html[data-skip-preload] .preloader { display: none; }
+/* Hold the page's entrance animations until the preloader has gone */
+html[data-loading] :is(.fade-up, .knife-stroke, .knife-in, .hero-settle, .hero-progress, .page-in, .tile-in) {
+  animation-play-state: paused;
+}
+.pl-stroke {
+  transform: skewX(-18deg);
+  background-image:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.22), transparent 35%, transparent 70%, rgba(0, 0, 0, 0.22)),
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.07) 0 3px, transparent 3px 9px, rgba(0, 0, 0, 0.06) 9px 11px, transparent 11px 17px);
+  box-shadow: 0 10px 24px -12px rgba(0, 0, 0, 0.6);
+}
+@keyframes pl-wipe {
+  from { clip-path: polygon(0 0, 125% 0, 100% 100%, -25% 100%); }
+  to { clip-path: polygon(125% 0, 125% 0, 100% 100%, 100% 100%); }
+}
+.pl-wipe { animation: pl-wipe 0.95s cubic-bezier(0.7, 0, 0.2, 1) both; }
+@media (prefers-reduced-motion: reduce) {
+  .pl-wipe { animation-duration: 0.01s; }
+}

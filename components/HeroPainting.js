@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
+import useReady from "./useReady";
 
 const DURATION = 6500; // ms each painting stays up
 const ZOOM = 3; // loupe magnification
@@ -17,6 +18,7 @@ export default function HeroPainting({ slides }) {
   const [loupe, setLoupe] = useState(null);
   const [canLoupe, setCanLoupe] = useState(false);
   const frame = useRef(null);
+  const ready = useReady();
 
   const go = useCallback(
     (n) => {
@@ -34,10 +36,10 @@ export default function HeroPainting({ slides }) {
   }, []);
 
   useEffect(() => {
-    if (paused || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (!ready || paused || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const id = setTimeout(() => go((active + 1) % slides.length), DURATION);
     return () => clearTimeout(id);
-  }, [active, paused, go, slides.length]);
+  }, [active, paused, ready, go, slides.length]);
 
   const onMove = (e) => {
     if (!canLoupe || !frame.current) return;
