@@ -1,10 +1,13 @@
 @import "tailwindcss";
 
 @theme {
-  --color-ink: #151515;
-  --color-paper: #ffffff;
-  --color-mute: #8a8a8a;
-  --color-accent: #ff5b2e;
+  /* Warm canvas & earth: raw canvas, indigo-black, terracotta and ultramarine */
+  --color-ink: #1c1a2b;
+  --color-paper: #f4ede2;
+  --color-sand: #e7dccb;
+  --color-mute: #8a7f72;
+  --color-accent: #c24e2a;
+  --color-cobalt: #2b3696;
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
 }
 
@@ -15,7 +18,7 @@ body {
 
 ::selection {
   background: var(--color-accent);
-  color: var(--color-ink);
+  color: var(--color-paper);
 }
 
 /* Big tight grotesk headings */
@@ -131,5 +134,22 @@ body {
 .placeholder {
   background:
     repeating-linear-gradient(-45deg, transparent 0 14px, rgba(0, 0, 0, 0.04) 14px 15px),
-    #f1efec;
+    var(--color-sand);
+}
+
+/* Hero: palette-knife wipe between paintings */
+@keyframes knife-in {
+  from { clip-path: polygon(0 0, 0 0, -25% 100%, -25% 100%); }
+  to { clip-path: polygon(0 0, 125% 0, 100% 100%, -25% 100%); }
+}
+.knife-in { animation: knife-in 1.3s cubic-bezier(0.7, 0, 0.2, 1) both; }
+@keyframes hero-settle { from { transform: scale(1.12); } to { transform: scale(1); } }
+.hero-settle { animation: hero-settle 2.6s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+@keyframes hero-progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.hero-progress { transform-origin: left; animation: hero-progress linear both; }
+/* The terracotta "knife stroke" under the name */
+@keyframes knife-stroke { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+.knife-stroke { animation: knife-stroke 1s cubic-bezier(0.7, 0, 0.2, 1) 0.9s both; transform: skewX(-18deg); transform-origin: left; }
+@media (prefers-reduced-motion: reduce) {
+  .knife-in, .hero-settle, .knife-stroke { animation: none; }
 }

@@ -21,7 +21,7 @@ export default function WorkIndex() {
           {works.map((w, i) => (
             <Reveal as="li" key={w.slug} delay={(i % 2) * 150}>
               <Link href={`/work/${w.slug}`} data-cursor="View" className="group block">
-                <div className="flex aspect-[4/5] items-center justify-center overflow-hidden bg-neutral-100 p-8 md:p-14">
+                <div className="flex aspect-[4/5] items-center justify-center overflow-hidden bg-sand p-8 md:p-14">
                   <Image
                     src={w.image.src}
                     alt={w.image.alt}

@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import HomeCanvas from "@/components/HomeCanvas";
+import Hero from "@/components/Hero";
 import Footer from "@/components/Footer";
 import Reveal from "@/components/Reveal";
 import SplitText from "@/components/SplitText";
@@ -13,7 +13,7 @@ import { artist } from "@/data/site";
 function Label({ children, light = false }) {
   return (
     <Reveal variant="fade">
-      <p className={`text-sm font-semibold ${light ? "text-white/50" : "text-mute"}`}>({children})</p>
+      <p className={`text-sm font-semibold ${light ? "text-paper/50" : "text-mute"}`}>({children})</p>
     </Reveal>
   );
 }
@@ -28,11 +28,11 @@ export default function Home() {
   return (
     <>
       <main>
-        <HomeCanvas />
+        <Hero />
 
         <Marquee
           items={["Impasto", "Palette knife", "Acrylic on canvas", "Identity", "Womanhood", "Strength", "Transformation"]}
-          className="display bg-ink py-5 text-3xl text-white md:text-5xl"
+          className="display bg-ink py-5 text-3xl text-paper md:text-5xl"
         />
 
         {/* About */}
@@ -87,7 +87,7 @@ export default function Home() {
           </Reveal>
 
           <Link href={`/work/${lead.slug}`} data-cursor="View" className="group mt-10 grid gap-5 md:grid-cols-[1.4fr_1fr]">
-            <Reveal variant="clip" className="bg-neutral-100">
+            <Reveal variant="clip" className="bg-sand">
               <div className="flex aspect-[4/5] items-center justify-center overflow-hidden p-8 md:aspect-auto md:h-[80svh]">
                 <Image
                   src={lead.image.src}
@@ -119,7 +119,7 @@ export default function Home() {
           <div className="mt-5 grid gap-5 md:grid-cols-2">
             {featured.map((w, i) => (
               <Link key={w.slug} href={`/work/${w.slug}`} data-cursor="View" className="group block">
-                <Reveal variant="clip" delay={(i % 2) * 150} className="bg-neutral-100">
+                <Reveal variant="clip" delay={(i % 2) * 150} className="bg-sand">
                   <div className="flex aspect-[4/3] items-center justify-center overflow-hidden p-8">
                     <Image
                       src={w.image.src}
@@ -141,7 +141,7 @@ export default function Home() {
         </section>
 
         {/* Process */}
-        <section id="process" className="bg-ink px-5 py-24 text-white md:py-36">
+        <section id="process" className="bg-ink px-5 py-24 text-paper md:py-36">
           <div className="grid gap-10 md:grid-cols-[1fr_3fr]">
             <Label light>Process</Label>
             <SplitText as="h2" text="From a story to the surface" className="display text-[13vw] md:text-[7vw]" stagger={22} />
@@ -161,9 +161,9 @@ export default function Home() {
             <ol className="grid gap-x-10 gap-y-14 sm:grid-cols-2">
               {process.map((s, i) => (
                 <Reveal as="li" key={s.title} delay={(i % 2) * 120} className="rule group pt-6">
-                  <p className="text-sm font-semibold text-white/50">{String(i + 1).padStart(2, "0")}</p>
+                  <p className="text-sm font-semibold text-paper/50">{String(i + 1).padStart(2, "0")}</p>
                   <h3 className="caps mt-4 text-3xl transition-colors duration-300 group-hover:text-accent">{s.title}</h3>
-                  <p className="mt-4 max-w-md leading-relaxed text-white/70">{s.text}</p>
+                  <p className="mt-4 max-w-md leading-relaxed text-paper/70">{s.text}</p>
                 </Reveal>
               ))}
             </ol>
@@ -190,7 +190,7 @@ export default function Home() {
               />
             </Reveal>
             <div className="flex flex-col justify-between gap-10">
-              <Reveal variant="clip" className="bg-white">
+              <Reveal variant="clip" className="bg-[#fff]">
                 <Image
                   src={show.images.poster.src}
                   alt={show.images.poster.alt}
@@ -230,24 +230,24 @@ export default function Home() {
 
         <Marquee
           items={["Commissions open", "Original paintings", "Portraits", "Exhibitions", "Collaborations"]}
-          className="display bg-accent py-5 text-3xl text-ink md:text-5xl"
+          className="display bg-cobalt py-5 text-3xl text-paper md:text-5xl"
           reverse
         />
 
         {/* Contact */}
-        <section id="contact" className="scroll-mt-10 bg-ink px-5 py-24 text-white md:py-36">
+        <section id="contact" className="scroll-mt-10 bg-ink px-5 py-24 text-paper md:py-36">
           <div className="grid gap-16 md:grid-cols-[1fr_1.4fr]">
             <div>
               <Label light>Contact</Label>
               <SplitText as="h2" text={"Let's tell\nyour story\nin paint"} className="display mt-8 text-[14vw] md:text-[6vw]" stagger={25} />
-              <Reveal delay={300} className="mt-10 max-w-sm space-y-6 text-white/70">
+              <Reveal delay={300} className="mt-10 max-w-sm space-y-6 text-paper/70">
                 <p>
                   Commissions, original paintings, exhibitions or press — tell Abimbola what you have in
                   mind.
                 </p>
                 <p>
                   Prefer to message directly?{" "}
-                  <a href={artist.instagram} target="_blank" rel="noreferrer" className="link-slide font-semibold text-white">
+                  <a href={artist.instagram} target="_blank" rel="noreferrer" className="link-slide font-semibold text-paper">
                     @{artist.handle}
                   </a>
                 </p>

@@ -11,7 +11,8 @@ npm run build
 
 ## Pages
 
-- `/` — home: hero (the name with painting details floating around it), About, Featured works,
+- `/` — home: hero (the name beside a framed painting that changes with a palette-knife wipe,
+  with a magnifying loupe on hover — `components/Hero.js`, `components/HeroPainting.js`), About, Featured works,
   Process, Exhibitions (Undiscovered Abuja 3.0), Contact form, footer
 - `/work` — all paintings; `/work/[slug]` — one page per painting
 - `/info` — biography, facts, artist statement and exhibition list
@@ -22,8 +23,11 @@ npm run build
 - `data/works.js` — the paintings (titles, medium, size, year, descriptions, image paths).
 - `data/exhibitions.js` — exhibitions and the Process steps.
 - Images: `public/works/` (full paintings), `public/details/` (close-up crops used for home tiles
-  and painting pages), `public/artist/`, `public/exhibitions/`. Home tiles are listed in
-  `components/HomeCanvas.js`.
+  and painting pages), `public/artist/`, `public/exhibitions/`. Paintings with large photos
+  (not `lowRes`) rotate through the home hero automatically.
+
+Colours live in `app/globals.css` (`@theme`): paper `#f4ede2`, sand `#e7dccb`, ink `#1c1a2b`,
+terracotta accent `#c24e2a`, cobalt `#2b3696`.
 
 ## Placeholders still to fill
 

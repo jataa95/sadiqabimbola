@@ -54,11 +54,11 @@ export default async function WorkPage({ params }) {
               className="hero-zoom scale-110 object-cover opacity-40 blur-2xl"
             />
           )}
-          <div className="absolute inset-0 flex flex-col items-center justify-center px-5 text-center text-white">
+          <div className="absolute inset-0 flex flex-col items-center justify-center px-5 text-center text-paper">
             <SplitText as="h1" text={w.title} immediate delay={150} stagger={35} className="display text-[13vw] md:text-[7vw]" />
             <p className="caps fade-up mt-4 text-lg" style={{ animationDelay: "0.7s" }}>
               Index No. {w.index}
-              {w.workingTitle && <span className="text-white/60"> · Working title</span>}
+              {w.workingTitle && <span className="text-paper/60"> · Working title</span>}
             </p>
           </div>
         </section>
@@ -91,7 +91,7 @@ export default async function WorkPage({ params }) {
 
         {/* The painting, full */}
         <section className="px-5">
-          <Reveal variant="clip" className="flex items-center justify-center bg-neutral-100 px-5 py-12 md:py-20">
+          <Reveal variant="clip" className="flex items-center justify-center bg-sand px-5 py-12 md:py-20">
             <Image
               src={w.image.src}
               alt={w.image.alt}
@@ -142,7 +142,7 @@ export default async function WorkPage({ params }) {
               const t = thumbOf(o);
               return (
                 <Link key={o.slug} href={`/work/${o.slug}`} data-cursor="View" className="group block">
-                  <div className="aspect-[4/3] overflow-hidden bg-neutral-100">
+                  <div className="aspect-[4/3] overflow-hidden bg-sand">
                     <Image
                       src={t.src}
                       alt={t.alt}

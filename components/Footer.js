@@ -4,7 +4,7 @@ import SplitText from "./SplitText";
 
 export default function Footer() {
   return (
-    <footer className="border-t border-white/10 bg-ink text-white">
+    <footer className="border-t border-paper/10 bg-ink text-paper">
       <div className="flex min-h-[90svh] flex-col px-5 pb-6 pt-24">
         <div className="flex flex-1 flex-col items-center justify-center text-center">
           <SplitText as="h2" text={artist.name} className="display text-[15vw] md:text-[11vw]" stagger={35} />
@@ -34,7 +34,7 @@ export default function Footer() {
           <Link href="/work" className="hover:text-accent">
             All work
           </Link>
-          <p className="text-white/50">
+          <p className="text-paper/50">
             © {new Date().getFullYear()} {artist.fullName}
           </p>
         </div>

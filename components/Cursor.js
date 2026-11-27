@@ -8,6 +8,7 @@ export default function Cursor() {
   const dot = useRef(null);
   const [label, setLabel] = useState("");
   const [enabled, setEnabled] = useState(false);
+  const [hidden, setHidden] = useState(false);
 
   useEffect(() => {
     const mq = window.matchMedia("(pointer: fine) and (prefers-reduced-motion: no-preference)");
@@ -20,6 +21,7 @@ export default function Cursor() {
       y = e.clientY;
       const target = e.target.closest?.("[data-cursor]");
       setLabel(target ? target.getAttribute("data-cursor") : "");
+      setHidden(!!e.target.closest?.("[data-cursor-hide]"));
     };
     const tick = () => {
       cx += (x - cx) * 0.2;
@@ -37,9 +39,9 @@ export default function Cursor() {
 
   if (!enabled) return null;
   return (
-    <div ref={dot} className="pointer-events-none fixed left-0 top-0 z-[60]" aria-hidden>
+    <div ref={dot} className={`pointer-events-none fixed left-0 top-0 z-[60] transition-opacity duration-200 ${hidden ? "opacity-0" : ""}`} aria-hidden>
       <div
-        className={`flex items-center justify-center rounded-full bg-accent text-xs font-semibold uppercase text-ink transition-all duration-300 ease-out ${
+        className={`flex items-center justify-center rounded-full bg-accent text-xs font-semibold uppercase text-paper transition-all duration-300 ease-out ${
           label ? "h-20 w-20 opacity-100" : "h-3 w-3 opacity-80"
         }`}
       >
